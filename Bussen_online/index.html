@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bussen Online 🚌</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bussen_online_1.css">
+</head>
+<body>
+<div class="sip-splash" id="sip-splash">DRINKEN! 🍺</div>
+
+<header>
+  <h1>BUSSEN <span>ONLINE</span> 🚌</h1>
+  <div class="subtitle">Het klassieke kaartspel</div>
+  <div id="phase-badge">Spelers instellen</div>
+</header>
+
+<main>
+  <!-- SETUP -->
+  <div id="setup-screen">
+    <div class="setup-card">
+      <h2>👥 Spelers</h2>
+      <div class="player-inputs" id="player-inputs"></div>
+      <button class="btn btn-sm" id="add-player-btn" style="margin-top:12px">+ Speler toevoegen</button>
+      <button class="btn btn-primary" onclick="startGame()">🚌 Spel starten!</button>
+    </div>
+  </div>
+  <!-- GAME -->
+  <div id="game-screen">
+    <div id="scoreboard"></div>
+    <div class="game-area" id="phase-area">
+      <div class="phase-info">
+        <div class="phase-title" id="phase-title"></div>
+        <div class="phase-desc"  id="phase-desc"></div>
+      </div>
+      <div id="current-player-banner">
+        <span>🚌</span>
+        <span id="current-player-name">Speler 1</span>&nbsp;is aan de beurt
+      </div>
+      <div class="card-row" id="card-row"></div>
+      <div class="choices"  id="choices"></div>
+      <div id="result-box"></div>
+      <button class="btn btn-primary" id="next-btn" onclick="nextTurn()">Volgende ▶</button>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div id="end-screen">
+    <div class="end-card">
+      <div class="end-title">🏁 Eindstand</div>
+      <p style="color:var(--muted);margin-top:8px">De busrit is voorbij. Hier zijn de slachtoffers:</p>
+      <ul class="end-list" id="end-list"></ul>
+      <button class="btn btn-primary" onclick="resetGame()" style="width:auto;padding:12px 40px;margin-top:8px">🔄 Opnieuw spelen</button>
+    </div>
+  </div>
+</main>
+
+<div class="deco-bus">🚌</div>
+<div id="toast"></div>
+
+<script defer src="js/bussen_online_1.js"></script>
+</body>
+</html>
